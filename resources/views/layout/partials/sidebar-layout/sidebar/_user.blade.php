@@ -1,29 +1,30 @@
 <!--begin::Aside user-->
-<div class="aside-user mb-5 mb-lg-10" id="kt_aside_user">
-
-	<!--begin::User-->
-	<div class="d-flex align-items-center flex-column">
-		<!--begin::Symbol-->
-		<div class="symbol symbol-75px mb-4">
-			<img src="{{ avatar(session('avatar')) }}" alt="Avatar" class="object-cover object-top bg-amber-400" />
+<div class="aside-user px-5 mb-6 mb-lg-8" id="kt_aside_user">
+	<div class="d-flex align-items-center flex-column bg-body border border-primary border-opacity-15 rounded-4 p-5 shadow-xs">
+		<!--begin::Avatar-->
+		<div class="symbol symbol-65px symbol-circle mb-3 p-1 bg-body shadow-xs">
+			<img src="{{ avatar(session('avatar')) }}" alt="Avatar" class="object-cover object-top rounded-circle" />
 		</div>
-		<!--end::Symbol-->
+		<!--end::Avatar-->
+
 		<!--begin::Info-->
-		<div class="text-center">
-			<!--begin::Username-->
-			<a href="{{route('profile.show')}}" class="text-gray-800 text-hover-primary fs-4 fw-bolder">{{ session('name') }}</a>
-			<!--end::Username-->
-			<!--begin::Description-->
-			<span class="capitalize text-gray-600 fw-semibold d-block fs-7 mb-1">
+		<div class="text-center w-100">
+			<a href="{{ route('profile.show') }}" class="text-gray-900 text-hover-primary fs-5 fw-bolder d-block text-truncate px-2">
+				{{ session('name') }}
+			</a>
+
+			<div class="mt-2 d-flex flex-wrap justify-content-center gap-1">
+				@if(session('role'))
 				@foreach(session('role') as $r)
-				@if (!($loop->first)) | @endif
-				{{ $r->name }}
+				<span class="badge badge-light-primary fw-bold fs-8 text-capitalize px-2 py-1">
+					{{ $r->name }}
+				</span>
 				@endforeach
-			</span>
-			<!--end::Description-->
+				@endif
+			</div>
 		</div>
 		<!--end::Info-->
+
 	</div>
-	<!--end::User-->
 </div>
 <!--end::Aside user-->

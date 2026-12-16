@@ -24,6 +24,7 @@ Route::get('/', [HomeController::class, 'landing'])->name('landing');
 Route::get('/soon', [HomeController::class, 'soon'])->name('soon');
 Route::get('/login', [AuthController::class, 'login'])->name('login');
 Route::get('/login-sso', [AuthController::class, 'login_sso'])->name('login.sso');
+Route::get('/sso', [AuthController::class, 'sso'])->name('sso');
 Route::post('/login-proses', [AuthController::class, 'login_proses'])->name('login.proses');
 Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 

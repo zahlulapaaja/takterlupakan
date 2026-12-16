@@ -191,6 +191,8 @@ class AuthController extends Controller
         }
     }
 
+    public function sso(Request $request) {}
+
     public function logout()
     {
         if (session()->has('name')) {

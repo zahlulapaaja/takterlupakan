@@ -1,71 +1,106 @@
 <!--begin::Footer-->
-<div class="aside-footer flex-column-auto px-6 px-lg-9" id="kt_aside_footer">
-    <!--begin::User panel-->
-    <div class="d-flex flex-stack ms-7">
-        <!--begin::Link-->
-        <a href="{{ route('logout') }}" class="btn btn-sm btn-icon btn-active-color-primary btn-icon-gray-600 btn-text-gray-600">
-            <i class="ki-duotone ki-entrance-left fs-1 me-2">
+<div class="aside-footer flex-column-auto px-5 pt-4 border-top border-gray-200" id="kt_aside_footer">
+    <div class="d-flex align-items-center justify-content-between gap-2">
+
+        <!--begin::Logout Button-->
+        <a href="{{ route('logout') }}" class="btn btn-sm btn-light-danger fw-bold d-flex align-items-center justify-content-center flex-grow-1 py-2.5 rounded-3">
+            <i class="ki-duotone ki-entrance-left fs-2 me-2">
                 <span class="path1"></span>
                 <span class="path2"></span>
             </i>
-            <!--begin::Major-->
-            <span class="d-flex flex-shrink-0 fw-bold">Log Out</span>
-            <!--end::Major-->
+            <span>Log Out</span>
         </a>
-        <!--end::Link-->
-        <!--begin::User menu-->
-        <div class="ms-1">
-            <div class="btn btn-sm btn-icon btn-icon-gray-600 btn-active-color-primary position-relative me-n1" data-kt-menu-trigger="click" data-kt-menu-overflow="true" data-kt-menu-placement="top-start">
-                <i class="ki-duotone ki-setting-2 fs-1">
+        <!--end::Logout Button-->
+
+        <!--begin::User Settings Dropdown-->
+        <div>
+            <button type="button" class="btn btn-sm btn-icon btn-light btn-active-light-primary py-2.5 px-4 rounded-3"
+                data-kt-menu-trigger="click"
+                data-kt-menu-overflow="true"
+                data-kt-menu-placement="top-end"
+                title="Pengaturan Akun & Tema">
+                <i class="ki-duotone ki-setting-2 fs-2">
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
-            </div>
+            </button>
+
             <!--begin::User account menu-->
-            <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-800 menu-state-bg menu-state-color fw-semibold py-4 fs-6 w-275px" data-kt-menu="true">
+            <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-800 menu-state-bg menu-state-color fw-semibold py-4 fs-6 w-275px shadow-lg border border-gray-200" data-kt-menu="true">
                 <!--begin::Menu item-->
                 <div class="menu-item px-3">
                     <div class="menu-content d-flex align-items-center px-3">
-                        <!--begin::Avatar-->
-                        <div class="symbol symbol-50px me-5">
-                            <img alt="Avatar" src="{{ avatar(session('avatar')) }}" class="object-cover object-top bg-amber-200" />
+                        <div class="symbol symbol-45px symbol-circle me-4">
+                            <img alt="Avatar" src="{{ avatar(session('avatar')) }}" class="object-cover object-top rounded-circle" />
                         </div>
-                        <!--end::Avatar-->
-                        <!--begin::Username-->
-                        <div class="d-flex flex-column">
-                            <div class="fw-bold d-flex align-items-center fs-5">
+                        <div class="d-flex flex-column overflow-hidden">
+                            <div class="fw-bold text-gray-900 fs-6 text-truncate">
                                 {{ session('name') }}
-                                <!-- <span class="badge badge-light-success fw-bold fs-8 px-2 py-1 ms-2">Pro</span> -->
                             </div>
-                            <a href="{{route('profile.show')}}" class="fw-semibold text-muted text-hover-primary fs-7">{{ session('email') }}</a>
+                            <a href="{{ route('profile.show') }}" class="fw-semibold text-muted text-hover-primary fs-7 text-truncate">
+                                {{ session('email') }}
+                            </a>
                         </div>
-                        <!--end::Username-->
                     </div>
                 </div>
                 <!--end::Menu item-->
-                <!--begin::Menu separator-->
+
                 <div class="separator my-2"></div>
-                <!--end::Menu separator-->
-                <!--begin::Menu item-->
-                <div class="menu-item px-5">
-                    <a href="{{route('profile.show')}}" class="menu-link px-5">My Profile</a>
+
+                <div class="menu-item px-4">
+                    <a href="{{ route('profile.show') }}" class="menu-link px-4 rounded-2">
+                        <i class="ki-outline ki-user fs-4 me-3 text-gray-500"></i>
+                        My Profile
+                    </a>
                 </div>
-                <!--end::Menu item-->
-                <!--begin::Menu item-->
-                <!-- <div class="menu-item px-5 my-1">
-                    <a href="#" class="menu-link px-5">Account Settings</a>
-                </div> -->
-                <!--end::Menu item-->
-                <!--begin::Menu item-->
-                <div class="menu-item px-5">
-                    <a href="{{ route('logout') }}" class="menu-link px-5">Sign Out</a>
+
+                <!--begin::Theme Mode Submenu-->
+                <div class="menu-item px-4" data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-placement="right-end" data-kt-menu-offset="-15px, 0">
+                    <a href="javascript:void(0)" class="menu-link px-4 rounded-2">
+                        <span class="menu-title position-relative">
+                            Mode Tema
+                            <span class="fs-8 rounded bg-light px-2 py-1 position-absolute translate-middle-y top-50 end-0">
+                                <span class="theme-light-show">Light</span>
+                                <span class="theme-dark-show">Dark</span>
+                            </span>
+                        </span>
+                    </a>
+                    <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-title-gray-700 menu-icon-gray-500 menu-active-bg menu-state-color fw-semibold py-3 fs-base w-150px" data-kt-menu="true">
+                        <div class="menu-item px-3 my-0">
+                            <a href="javascript:void(0)" class="menu-link px-3 py-2 sira-theme-btn" data-theme-val="light">
+                                <span class="menu-icon"><i class="ki-outline ki-night-day fs-2"></i></span>
+                                <span class="menu-title">Light</span>
+                            </a>
+                        </div>
+                        <div class="menu-item px-3 my-0">
+                            <a href="javascript:void(0)" class="menu-link px-3 py-2 sira-theme-btn" data-theme-val="dark">
+                                <span class="menu-icon"><i class="ki-outline ki-moon fs-2"></i></span>
+                                <span class="menu-title">Dark</span>
+                            </a>
+                        </div>
+                        <div class="menu-item px-3 my-0">
+                            <a href="javascript:void(0)" class="menu-link px-3 py-2 sira-theme-btn" data-theme-val="system">
+                                <span class="menu-icon"><i class="ki-outline ki-screen fs-2"></i></span>
+                                <span class="menu-title">System</span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <!--end::Menu item-->
+                <!--end::Theme Mode Submenu-->
+
+                <div class="separator my-2"></div>
+
+                <div class="menu-item px-4">
+                    <a href="{{ route('logout') }}" class="menu-link px-4 rounded-2 text-danger">
+                        <i class="ki-outline ki-exit-right fs-4 me-3 text-danger"></i>
+                        Sign Out
+                    </a>
+                </div>
             </div>
             <!--end::User account menu-->
         </div>
-        <!--end::User menu-->
+        <!--end::User Settings Dropdown-->
+
     </div>
-    <!--end::User panel-->
 </div>
 <!--end::Footer-->

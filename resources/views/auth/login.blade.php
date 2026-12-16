@@ -1,296 +1,383 @@
 <!DOCTYPE html>
-<!--
-Author: Keenthemes
-Product Name: Metronic 
-Product Version: 8.2.1
-Purchase: https://1.envato.market/EA4JP
-Website: http://www.keenthemes.com
-Contact: support@keenthemes.com
-Follow: www.twitter.com/keenthemes
-Dribbble: www.dribbble.com/keenthemes
-Like: www.facebook.com/keenthemes
-License: For each use you must have a valid license purchased only from above link in order to legally use the theme for your project.
--->
-<html lang="en">
-<!--begin::Head-->
+<html lang="id">
 
 <head>
 	<base href="" />
-	<title>Sign In - {{ config('app.name', 'Laravel') }}</title>
+	<title>Sign In - {{ config('app.name', 'SIRASAKA') }}</title>
 	<meta charset="utf-8" />
 	<meta name="description" content="SIRASAKA - Sistem Informasi Rekam Arsip dan Administrasi BPS Kabupaten Aceh Barat. Kelola dokumen dan arsip secara digital dengan mudah, cepat, dan aman." />
 	<meta name="keywords" content="SIRASAKA, aceh barat, bps, bps aceh barat, dokumen, Sistem Arsip Digital, Manajemen Dokumen, Administrasi BPS, Rekam Arsip, Pengelolaan Arsip" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<meta property="og:locale" content="en_US" />
-	<link rel="shortcut icon" href="assets/media/logos/favicon.ico" />
-	<!--begin::Fonts(mandatory for all pages)-->
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700" />
-	<!--end::Fonts-->
-	<!--begin::Global Stylesheets Bundle(mandatory for all pages)-->
-	<link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
-	<link href="assets/css/style.bundle.css" rel="stylesheet" type="text/css" />
-	<!--end::Global Stylesheets Bundle-->
-	<script>
-		// Frame-busting to prevent site from being loaded within a frame without permission (click-jacking) if (window.top != window.self) { window.top.location.replace(window.self.location.href); }
-	</script>
-</head>
-<!--end::Head-->
-<!--begin::Body-->
+	<meta property="og:locale" content="id_ID" />
+	<link rel="shortcut icon" href="{{ asset('assets/media/logos/favicon.ico') }}" />
 
-<body id="kt_body" class="auth-bg">
-	<!--begin::Theme mode setup on page load-->
+	<!-- Fonts -->
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+
+	<!-- Global Stylesheets Bundle -->
+	<link href="{{ asset('assets/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css" />
+	<link href="{{ asset('assets/css/style.bundle.css') }}" rel="stylesheet" type="text/css" />
+
+	<style>
+		:root {
+			--sira-surface: #f8fafc;
+			--sira-card: #ffffff;
+			--sira-border: #f1f5f9;
+			--sira-input-bg: #f8fafc;
+			--sira-input-border: #e2e8f0;
+			--sira-card-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.06);
+		}
+
+		[data-bs-theme="dark"] {
+			--sira-surface: #0f172a;
+			--sira-card: #1e293b;
+			--sira-border: #334155;
+			--sira-input-bg: #0f172a;
+			--sira-input-border: #334155;
+			--sira-card-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.45);
+		}
+
+		body,
+		html {
+			font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+			background-color: var(--sira-surface) !important;
+			transition: background-color 0.25s ease;
+		}
+
+		/* Modern Gradient & Glassmorphism Panel */
+		.auth-aside-modern {
+			background: linear-gradient(135deg, #0f294a 0%, #005596 50%, #0080c6 100%);
+			position: relative;
+			overflow: hidden;
+		}
+
+		[data-bs-theme="dark"] .auth-aside-modern {
+			background: linear-gradient(135deg, #091526 0%, #0c3559 55%, #005596 100%);
+		}
+
+		.auth-aside-modern::before {
+			content: "";
+			position: absolute;
+			top: -15%;
+			right: -10%;
+			width: 450px;
+			height: 450px;
+			border-radius: 50%;
+			background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(255, 255, 255, 0) 70%);
+			pointer-events: none;
+		}
+
+		.auth-aside-modern::after {
+			content: "";
+			position: absolute;
+			bottom: -15%;
+			left: -10%;
+			width: 500px;
+			height: 500px;
+			border-radius: 50%;
+			background: radial-gradient(circle, rgba(245, 158, 11, 0.18) 0%, rgba(255, 255, 255, 0) 70%);
+			pointer-events: none;
+		}
+
+		.glass-card-info {
+			background: rgba(255, 255, 255, 0.08);
+			backdrop-filter: blur(12px);
+			-webkit-backdrop-filter: blur(12px);
+			border: 1px solid rgba(255, 255, 255, 0.15);
+			border-radius: 20px;
+		}
+
+		.login-card-wrapper {
+			background-color: var(--sira-card);
+			border-radius: 20px;
+			box-shadow: var(--sira-card-shadow);
+			border: 1px solid var(--sira-border);
+			transition: background-color 0.25s ease, border-color 0.25s ease;
+		}
+
+		.form-control-modern {
+			background-color: var(--sira-input-bg) !important;
+			border: 1.5px solid var(--sira-input-border);
+			border-radius: 12px;
+			padding: 0.85rem 1.1rem;
+			transition: all 0.2s ease;
+		}
+
+		.form-control-modern:focus {
+			background-color: var(--sira-card) !important;
+			border-color: #0077cc;
+			box-shadow: 0 0 0 4px rgba(0, 119, 204, 0.15);
+		}
+
+		.btn-modern-primary {
+			background: linear-gradient(135deg, #005596 0%, #0077cc 100%);
+			border: none;
+			border-radius: 12px;
+			padding: 0.9rem;
+			font-weight: 600;
+			letter-spacing: 0.3px;
+			box-shadow: 0 8px 20px -6px rgba(0, 102, 178, 0.45);
+			transition: transform 0.15s ease, box-shadow 0.15s ease;
+		}
+
+		.btn-modern-primary:hover {
+			transform: translateY(-1px);
+			box-shadow: 0 12px 24px -6px rgba(0, 102, 178, 0.55);
+		}
+
+		.btn-sso-modern {
+			border-radius: 12px;
+			padding: 0.8rem 1rem;
+			font-weight: 600;
+			border: 1.5px solid var(--sira-input-border);
+			background-color: var(--sira-card);
+			color: var(--bs-body-color);
+			transition: all 0.2s ease;
+		}
+
+		.btn-sso-modern:hover {
+			background-color: var(--sira-input-bg);
+			border-color: #0077cc;
+			color: #38bdf8;
+		}
+
+		.floating-img {
+			animation: floatSlow 6s ease-in-out infinite;
+		}
+
+		@keyframes floatSlow {
+
+			0%,
+			100% {
+				transform: translateY(0px);
+			}
+
+			50% {
+				transform: translateY(-10px);
+			}
+		}
+	</style>
+
 	<script>
-		var defaultThemeMode = "light";
-		var themeMode;
-		if (document.documentElement) {
-			if (document.documentElement.hasAttribute("data-bs-theme-mode")) {
-				themeMode = document.documentElement.getAttribute("data-bs-theme-mode");
-			} else {
-				if (localStorage.getItem("data-bs-theme") !== null) {
-					themeMode = localStorage.getItem("data-bs-theme");
-				} else {
-					themeMode = defaultThemeMode;
-				}
-			}
-			if (themeMode === "system") {
-				themeMode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-			}
-			document.documentElement.setAttribute("data-bs-theme", themeMode);
+		if (window.top != window.self) {
+			window.top.location.replace(window.self.location.href);
 		}
 	</script>
-	<!--end::Theme mode setup on page load-->
-	<!--begin::Main-->
-	<!--begin::Root-->
-	<div class="d-flex flex-column flex-root">
-		<!--begin::Authentication - Sign-in -->
+</head>
+
+<body id="kt_body" class="auth-bg">
+	<!-- Theme mode setup -->
+	<script>
+		var defaultThemeMode = "light";
+		var themeMode = document.documentElement.getAttribute("data-bs-theme-mode") ||
+			localStorage.getItem("data-bs-theme") ||
+			defaultThemeMode;
+		if (themeMode === "system") {
+			themeMode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+		}
+		document.documentElement.setAttribute("data-bs-theme", themeMode);
+	</script>
+
+	<!-- Root -->
+	<div class="d-flex flex-column flex-root min-vh-100">
 		<div class="d-flex flex-column flex-lg-row flex-column-fluid">
-			<!--begin::Body-->
-			<div class="d-flex flex-column flex-lg-row-fluid w-lg-50 p-10 order-2 order-lg-1">
-				<!--begin::Form-->
-				<div class="d-flex flex-center flex-column flex-lg-row-fluid">
-					<!--begin::Wrapper-->
-					<div class="w-lg-500px p-10">
-						<!--begin::Form-->
+
+			<!-- Left Side: Form Section -->
+			<div class="d-flex flex-column flex-lg-row-fluid w-lg-50 p-6 p-lg-10 order-2 order-lg-1 justify-content-between">
+
+				<!-- Top Bar: Theme Switcher -->
+				<div class="w-100 mw-450px d-flex justify-content-end mx-auto mb-4 mb-lg-0">
+					<button type="button" class="btn btn-sm btn-icon btn-light btn-active-light-primary rounded-circle"
+						data-kt-menu-trigger="{default:'click', lg: 'hover'}"
+						data-kt-menu-attach="parent"
+						data-kt-menu-placement="bottom-end"
+						title="Ubah Tema">
+						<i class="ki-outline ki-night-day theme-light-show fs-2"></i>
+						<i class="ki-outline ki-moon theme-dark-show fs-2"></i>
+					</button>
+					<div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-title-gray-700 menu-icon-gray-500 menu-active-bg menu-state-color fw-semibold py-3 fs-base w-150px" data-kt-menu="true" data-kt-element="theme-mode-menu">
+						<div class="menu-item px-3 my-0">
+							<a href="#" class="menu-link px-3 py-2" data-kt-element="mode" data-kt-value="light">
+								<span class="menu-icon"><i class="ki-outline ki-night-day fs-2"></i></span>
+								<span class="menu-title">Light</span>
+							</a>
+						</div>
+						<div class="menu-item px-3 my-0">
+							<a href="#" class="menu-link px-3 py-2" data-kt-element="mode" data-kt-value="dark">
+								<span class="menu-icon"><i class="ki-outline ki-moon fs-2"></i></span>
+								<span class="menu-title">Dark</span>
+							</a>
+						</div>
+						<div class="menu-item px-3 my-0">
+							<a href="#" class="menu-link px-3 py-2" data-kt-element="mode" data-kt-value="system">
+								<span class="menu-icon"><i class="ki-outline ki-screen fs-2"></i></span>
+								<span class="menu-title">System</span>
+							</a>
+						</div>
+					</div>
+				</div>
+
+				<!-- Form Container -->
+				<div class="d-flex flex-center flex-column flex-lg-row-fluid my-auto">
+					<div class="w-100 mw-450px login-card-wrapper p-8 p-sm-11">
+
 						<form class="form w-100" novalidate="novalidate" id="kt_sign_in_form" data-kt-redirect-url="{{ route('home') }}" action="{{ route('login.proses') }}" method="POST">
 							@csrf
 							@method('POST')
-							<!--begin::Heading-->
-							<div class="text-center mb-11">
-								<!--begin::Title-->
-								<h1 class="text-gray-900 fw-bolder mb-3">Sign In</h1>
-								<!--end::Title-->
-								<!--begin::Subtitle-->
-								<div class="text-gray-500 fw-semibold fs-6">Sirasaka - BPS Aceh Barat</div>
-								<!--end::Subtitle=-->
-							</div>
-							<!--begin::Heading-->
-							<!--begin::Login options-->
-							<div class="row g-3 mb-9">
-								<!--begin::Col-->
-								<div class="col-md-6">
-									<!--begin::Google link=-->
-									<!-- <a href="#" class="btn btn-flex btn-outline btn-text-gray-700 btn-active-color-primary bg-state-light flex-center text-nowrap w-100">
-										<img alt="Logo" src="assets/media/svg/brand-logos/google-icon.svg" class="h-15px me-3" />Sign in with Google</a> -->
-									<!--end::Google link=-->
+
+							<!-- Header -->
+							<div class="mb-9">
+								<span class="badge badge-light-primary fw-bold px-3 py-2 mb-3 rounded-pill">
+									Portal Arsip Digital
+								</span>
+								<h1 class="text-gray-900 fw-bolder fs-2hx mb-2">Selamat Datang</h1>
+								<div class="text-gray-500 fw-medium fs-6">
+									Masuk ke <span class="text-gray-800 fw-bold">SIRASAKA</span> — BPS Kabupaten Aceh Barat
 								</div>
-								<!--end::Col-->
-								<!--begin::Col-->
-								<div class="col-md-6">
-									<!--begin::Google link=-->
-									<!-- <a href="#" class="btn btn-flex btn-outline btn-text-gray-700 btn-active-color-primary bg-state-light flex-center text-nowrap w-100">
-										<img alt="Logo" src="assets/media/svg/brand-logos/apple-black.svg" class="theme-light-show h-15px me-3" />
-										<img alt="Logo" src="assets/media/svg/brand-logos/apple-black-dark.svg" class="theme-dark-show h-15px me-3" />Sign in with Apple</a> -->
-									<!--end::Google link=-->
-								</div>
-								<!--end::Col-->
 							</div>
-							<!--end::Login options-->
-							<!--begin::Separator-->
-							<!-- <div class="separator separator-content my-14">
-								<span class="w-125px text-gray-500 fw-semibold fs-7">Or with email</span>
-							</div> -->
-							<!--end::Separator-->
-							<!--begin::Input group=-->
-							<div class="fv-row mb-8">
-								<!--begin::Email-->
-								<input type="text" placeholder="Email" name="email" autocomplete="off" class="form-control bg-transparent" value="{{ old('email') }}" />
+
+							<!-- Input: Email -->
+							<div class="fv-row mb-6">
+								<label class="form-label fs-7 fw-bold text-gray-700 mb-2">Alamat Email</label>
+								<div class="position-relative">
+									<input type="email" placeholder="nama@bps.go.id" name="email" autocomplete="off"
+										class="form-control form-control-modern @error('email') is-invalid @enderror"
+										value="{{ old('email') }}" required />
+								</div>
 								@error('email')
-								<small class="text-danger">{{ $message }}</small>
+								<small class="text-danger mt-1 d-block">{{ $message }}</small>
 								@enderror
-								<!--end::Email-->
 							</div>
-							<!--end::Input group=-->
-							<div class="fv-row mb-3">
-								<!--begin::Password-->
-								<input type="password" placeholder="Password" name="password" autocomplete="off" class="form-control bg-transparent" />
+
+							<!-- Input: Password -->
+							<div class="fv-row mb-7" data-kt-password-meter="true">
+								<div class="d-flex justify-content-between align-items-center mb-2">
+									<label class="form-label fs-7 fw-bold text-gray-700 mb-0">Kata Sandi</label>
+								</div>
+								<div class="position-relative">
+									<input type="password" placeholder="Masukkan kata sandi" name="password" autocomplete="off"
+										class="form-control form-control-modern @error('password') is-invalid @enderror" required />
+									<span class="btn btn-sm btn-icon position-absolute translate-middle top-50 end-0 me-n2" data-kt-password-meter-control="visibility">
+										<i class="ki-outline ki-eye-slash fs-2 text-gray-500"></i>
+										<i class="ki-outline ki-eye fs-2 text-gray-500 d-none"></i>
+									</span>
+								</div>
 								@error('password')
-								<small class="text-danger">{{ $message }}</small>
+								<small class="text-danger mt-1 d-block">{{ $message }}</small>
 								@enderror
-								<!--end::Password-->
 							</div>
-							<!--end::Input group=-->
-							<!--begin::Wrapper-->
-							<div class="d-flex flex-stack flex-wrap gap-3 fs-base fw-semibold mb-8">
-								<div></div>
-								<!--begin::Link-->
-								<!-- <a href="authentication/layouts/corporate/reset-password.html" class="link-primary">Forgot Password ?</a> -->
-								<!--end::Link-->
-							</div>
-							<!--end::Wrapper-->
-							<!--begin::Submit button-->
-							<div class="d-grid mb-5">
-								<button type="submit" id="kt_sign_in_submit" class="btn btn-primary">
-									<!--begin::Indicator label-->
-									<span class="indicator-label">Sign In</span>
-									<!--end::Indicator label-->
-									<!--begin::Indicator progress-->
-									<span class="indicator-progress">Please wait...
-										<span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
-									<!--end::Indicator progress-->
+
+							<!-- Submit Button -->
+							<div class="d-grid mb-7">
+								<button type="submit" id="kt_sign_in_submit" class="btn btn-primary btn-modern-primary">
+									<span class="indicator-label">Masuk ke Sistem</span>
+									<span class="indicator-progress">Mohon tunggu...
+										<span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+									</span>
 								</button>
 							</div>
-							<!--end::Submit button-->
-							<!--begin::SSO button-->
-							<div class="d-grid mb-10">
-								<a href="{{ route('login.sso') }}" class="btn btn-outline btn-outline-primary">
-									<span class="indicator-label">Login dengan SSO</span>
-								</a>
+
+							<!-- Divider -->
+							<div class="separator separator-content my-7">
+								<span class="w-175px text-gray-400 fw-semibold fs-7">Atau masuk dengan SSO</span>
 							</div>
-							<!--end::SSO button-->
-							<!--begin::Sign up-->
-							<div class="text-gray-500 text-center fw-semibold fs-6">Belum punya akun?
-								<span class="link-primary">Tanya admin :)</span>
+
+							<!-- SSO Buttons -->
+							<div class="row g-3 mb-8">
+								<div class="col-12 col-sm-6">
+									<a href="{{ route('login.sso') }}" class="btn btn-sso-modern w-100 d-flex align-items-center justify-content-center gap-2">
+										<i class="ki-outline ki-shield-tick fs-3 text-primary"></i>
+										<span>SSO Lama</span>
+									</a>
+								</div>
+								<div class="col-12 col-sm-6">
+									<a href="{{ route('sso') }}" class="btn btn-sso-modern w-100 d-flex align-items-center justify-content-center gap-2">
+										<i class="ki-outline ki-key fs-3 text-success"></i>
+										<span>SSO Baru</span>
+									</a>
+								</div>
 							</div>
-							<!--end::Sign up-->
+
+							<!-- Footer Note -->
+							<div class="text-gray-500 text-center fw-medium fs-7">
+								Belum memiliki akses akun?
+								<span class="text-primary fw-bold">Hubungi Admin BPS Aceh Barat</span>
+							</div>
 						</form>
-						<!--end::Form-->
+
 					</div>
-					<!--end::Wrapper-->
 				</div>
-				<!--end::Form-->
-				<!--begin::Footer-->
-				<div class="w-lg-500px d-flex flex-stack px-10 mx-auto">
-					<!--begin::Languages-->
-					<div class="me-10">
-						<!--begin::Toggle-->
-						<!-- <button class="btn btn-flex btn-link btn-color-gray-700 btn-active-color-primary rotate fs-base" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-start" data-kt-menu-offset="0px, 0px">
-							<img data-kt-element="current-lang-flag" class="w-20px h-20px rounded me-3" src="assets/media/flags/united-states.svg" alt="" />
-							<span data-kt-element="current-lang-name" class="me-1">English</span>
-							<span class="d-flex flex-center rotate-180">
-								<i class="ki-duotone ki-down fs-5 text-muted m-0"></i>
-							</span>
-						</button> -->
-						<!--end::Toggle-->
-						<!--begin::Menu-->
-						<div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-800 menu-state-bg-light-primary fw-semibold w-200px py-4 fs-7" data-kt-menu="true" id="kt_auth_lang_menu">
-							<!--begin::Menu item-->
-							<div class="menu-item px-3">
-								<a href="#" class="menu-link d-flex px-5" data-kt-lang="English">
-									<span class="symbol symbol-20px me-4">
-										<img data-kt-element="lang-flag" class="rounded-1" src="assets/media/flags/united-states.svg" alt="" />
-									</span>
-									<span data-kt-element="lang-name">English</span>
-								</a>
-							</div>
-							<!--end::Menu item-->
-							<!--begin::Menu item-->
-							<div class="menu-item px-3">
-								<a href="#" class="menu-link d-flex px-5" data-kt-lang="Spanish">
-									<span class="symbol symbol-20px me-4">
-										<img data-kt-element="lang-flag" class="rounded-1" src="assets/media/flags/spain.svg" alt="" />
-									</span>
-									<span data-kt-element="lang-name">Spanish</span>
-								</a>
-							</div>
-							<!--end::Menu item-->
-							<!--begin::Menu item-->
-							<div class="menu-item px-3">
-								<a href="#" class="menu-link d-flex px-5" data-kt-lang="German">
-									<span class="symbol symbol-20px me-4">
-										<img data-kt-element="lang-flag" class="rounded-1" src="assets/media/flags/germany.svg" alt="" />
-									</span>
-									<span data-kt-element="lang-name">German</span>
-								</a>
-							</div>
-							<!--end::Menu item-->
-							<!--begin::Menu item-->
-							<div class="menu-item px-3">
-								<a href="#" class="menu-link d-flex px-5" data-kt-lang="Japanese">
-									<span class="symbol symbol-20px me-4">
-										<img data-kt-element="lang-flag" class="rounded-1" src="assets/media/flags/japan.svg" alt="" />
-									</span>
-									<span data-kt-element="lang-name">Japanese</span>
-								</a>
-							</div>
-							<!--end::Menu item-->
-							<!--begin::Menu item-->
-							<div class="menu-item px-3">
-								<a href="#" class="menu-link d-flex px-5" data-kt-lang="French">
-									<span class="symbol symbol-20px me-4">
-										<img data-kt-element="lang-flag" class="rounded-1" src="assets/media/flags/france.svg" alt="" />
-									</span>
-									<span data-kt-element="lang-name">French</span>
-								</a>
-							</div>
-							<!--end::Menu item-->
-						</div>
-						<!--end::Menu-->
+
+				<!-- Bottom Footer Links -->
+				<div class="w-100 mw-450px d-flex flex-stack pt-6 mx-auto">
+					<div class="text-gray-400 fs-7 fw-medium">
+						© {{ date('Y') }} BPS Aceh Barat
 					</div>
-					<!--end::Languages-->
-					<!--begin::Links-->
-					<div class="d-flex fw-semibold text-primary fs-base gap-5">
-						<a href="https://acehbaratkab.bps.go.id/" target="_blank">Website</a>
-						<a href="https://s.bps.go.id/portal1107" target="_blank">Portal</a>
-						<a href="https://www.instagram.com/bps.kab.acehbarat/" target="_blank">Instagram</a>
+					<div class="d-flex fw-semibold text-gray-600 fs-7 gap-5">
+						<a href="https://acehbaratkab.bps.go.id/" target="_blank" class="text-hover-primary transition">Website</a>
+						<a href="https://s.bps.go.id/portal1107" target="_blank" class="text-hover-primary transition">Portal</a>
+						<a href="https://www.instagram.com/bps.kab.acehbarat/" target="_blank" class="text-hover-primary transition">Instagram</a>
 					</div>
-					<!--end::Links-->
 				</div>
-				<!--end::Footer-->
 			</div>
-			<!--end::Body-->
-			<!--begin::Aside-->
-			<div class="d-flex flex-lg-row-fluid w-lg-50 bgi-size-cover bgi-position-center order-1 order-lg-2" style="background-image: url(assets/media/misc/auth-bg.png)">
-				<!--begin::Content-->
-				<div class="d-flex flex-column flex-center py-7 py-lg-15 px-5 px-md-15 w-100">
-					<!--begin::Logo-->
-					<a href="{{ route('home') }}" class="mb-0 mb-lg-12">
-						<img alt="Logo" src="assets/media/logos/custom-1.png" class="h-60px h-lg-75px" />
+
+			<!-- Right Side: Modern Visual & Branding Panel -->
+			<div class="d-flex flex-lg-row-fluid w-lg-50 auth-aside-modern order-1 order-lg-2">
+				<div class="d-flex flex-column flex-center py-10 py-lg-15 px-6 px-md-15 w-100 position-relative z-index-1">
+
+					<a href="{{ route('home') }}" class="mb-6 mb-lg-10">
+						<img alt="Logo SIRASAKA" src="{{ asset('assets/media/logos/custom-1.png') }}" class="h-55px h-lg-70px" />
 					</a>
-					<!--end::Logo-->
-					<!--begin::Image-->
-					<img class="d-none d-lg-block mx-auto w-275px w-md-50 w-xl-500px mb-10 mb-lg-20" src="assets/media/misc/auth-screens.png" alt="" />
-					<!--end::Image-->
-					<!--begin::Title-->
-					<h1 class="d-none d-lg-block text-white fs-2qx fw-bolder text-center mb-7">Cepat, Otomatis, dan Tersimpan</h1>
-					<!--end::Title-->
-					<!--begin::Text-->
-					<div class="d-none d-lg-block text-white fs-base text-center">
-						Sistem Informasi Rekam Arsip dan Administrasi BPS Kabupaten Aceh Barat.
-						Kelola dokumen dan arsip secara digital dengan mudah, cepat, dan aman.
+
+					<div class="d-none d-lg-flex justify-content-center mb-10 floating-img">
+						<img class="mx-auto w-300px w-xl-425px"
+							src="https://illustrations.popsy.co/white/digital-nomad.svg"
+							onerror="this.src='{{ asset('assets/media/illustrations/sketchy-1/4.png') }}'"
+							alt="Ilustrasi Manajemen Arsip Digital" />
 					</div>
-					<!--end::Text-->
+
+					<div class="d-none d-lg-block glass-card-info p-8 mw-500px text-center">
+						<h2 class="text-white fs-2qx fw-bolder mb-4">
+							Cepat, Otomatis, dan Tersimpan
+						</h2>
+						<p class="text-white text-opacity-75 fs-6 mb-0 lh-lg">
+							Sistem Informasi Rekam Arsip dan Administrasi BPS Kabupaten Aceh Barat.
+							Kelola dokumen dan arsip secara digital dengan mudah, cepat, dan aman.
+						</p>
+					</div>
+
 				</div>
-				<!--end::Content-->
 			</div>
-			<!--end::Aside-->
+
 		</div>
-		<!--end::Authentication - Sign-in-->
 	</div>
-	<!--end::Root-->
-	<!--end::Main-->
-	<!--begin::Javascript-->
+
+	<!-- Javascript -->
 	<script>
-		var hostUrl = "assets/";
+		var hostUrl = "{{ asset('assets/') }}/";
 	</script>
-	<!--begin::Global Javascript Bundle(mandatory for all pages)-->
-	<script src="assets/plugins/global/plugins.bundle.js"></script>
-	<script src="assets/js/scripts.bundle.js"></script>
-	<!--end::Global Javascript Bundle-->
-	<!--begin::Custom Javascript(used for this page only)-->
-	<!-- <script src="assets/js/custom/authentication/sign-in/general.js"></script> -->
-	<!--end::Custom Javascript-->
-	<!--end::Javascript-->
+	<script src="{{ asset('assets/plugins/global/plugins.bundle.js') }}"></script>
+	<script src="{{ asset('assets/js/scripts.bundle.js') }}"></script>
+	<script>
+		document.addEventListener('DOMContentLoaded', function() {
+			document.querySelectorAll('[data-kt-element="mode"]').forEach(function(el) {
+				el.addEventListener('click', function(e) {
+					e.preventDefault();
+					var mode = this.getAttribute('data-kt-value');
+					if (typeof KTThemeMode !== 'undefined') {
+						KTThemeMode.setMode(mode);
+					} else {
+						localStorage.setItem('data-bs-theme', mode);
+						localStorage.setItem('data-bs-theme-mode', mode);
+						var appliedMode = mode === 'system' ?
+							(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') :
+							mode;
+						document.documentElement.setAttribute('data-bs-theme', appliedMode);
+					}
+				});
+			});
+		});
+	</script>
 </body>
-<!--end::Body-->
 
 </html>
