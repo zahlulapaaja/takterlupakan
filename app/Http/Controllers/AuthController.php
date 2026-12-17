@@ -8,7 +8,10 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
@@ -191,7 +194,160 @@ class AuthController extends Controller
         }
     }
 
-    public function sso(Request $request) {}
+    public function sso(Request $request)
+    {
+        $baseUrl      = rtrim((string) config('services.sso_bps.base_url', 'https://accounts.bps.go.id'), '/');
+        $realm        = (string) config('services.sso_bps.realm', 'pegawai');
+        $clientId     = (string) config('services.sso_bps.client_id');
+        $clientSecret = (string) config('services.sso_bps.client_secret');
+        $redirectUri  = (string) config('services.sso_bps.redirect_uri');
+
+        $authEndpoint     = "{$baseUrl}/realms/{$realm}/protocol/openid-connect/auth";
+        $tokenEndpoint    = "{$baseUrl}/realms/{$realm}/protocol/openid-connect/token";
+        $userInfoEndpoint = "{$baseUrl}/realms/{$realm}/protocol/openid-connect/userinfo";
+        $logoutEndpoint   = "{$baseUrl}/realms/{$realm}/protocol/openid-connect/logout";
+
+        if ($clientId === '' || $clientSecret === '' || $redirectUri === '') {
+            Log::error('Konfigurasi SSO BPS belum lengkap.');
+            return response('Konfigurasi SSO belum lengkap.', 500);
+        }
+
+        // Jika Keycloak mengembalikan error pada callback
+        if ($request->filled('error')) {
+            $errorDesc = $request->query('error_description', $request->query('error'));
+            Log::warning('SSO callback error: ' . $errorDesc);
+            return response('Login SSO gagal: ' . $errorDesc, 400);
+        }
+
+        // 1. Belum ada authorization code -> buat state & PKCE (S256), lalu redirect ke SSO
+        if (!$request->filled('code')) {
+            $state = Str::random(40);
+            $codeVerifier = Str::random(64);
+            $codeChallenge = rtrim(strtr(base64_encode(hash('sha256', $codeVerifier, true)), '+/', '-_'), '=');
+
+            $request->session()->put('sso_oauth2_state', $state);
+            $request->session()->put('sso_code_verifier', $codeVerifier);
+
+            $query = http_build_query([
+                'response_type'         => 'code',
+                'client_id'             => $clientId,
+                'redirect_uri'          => $redirectUri,
+                'scope'                 => 'openid profile email',
+                'state'                 => $state,
+                'code_challenge'        => $codeChallenge,
+                'code_challenge_method' => 'S256',
+            ]);
+
+            return redirect()->away($authEndpoint . '?' . $query);
+        }
+
+        // 2. Validasi parameter state untuk mencegah CSRF
+        $expectedState = $request->session()->pull('sso_oauth2_state');
+        $codeVerifier  = $request->session()->pull('sso_code_verifier');
+
+        if (
+            !$request->filled('state') ||
+            !$expectedState ||
+            !hash_equals($expectedState, (string) $request->query('state'))
+        ) {
+            return response('Invalid state', 400);
+        }
+
+        try {
+            // 3. Tukar authorization code dengan token
+            $tokenPayload = [
+                'grant_type'    => 'authorization_code',
+                'client_id'     => $clientId,
+                'client_secret' => $clientSecret,
+                'code'          => (string) $request->query('code'),
+                'redirect_uri'  => $redirectUri,
+            ];
+
+            if ($codeVerifier) {
+                $tokenPayload['code_verifier'] = $codeVerifier;
+            }
+
+            $tokenResponse = Http::asForm()
+                ->timeout(15)
+                ->post($tokenEndpoint, $tokenPayload);
+
+            if ($tokenResponse->failed()) {
+                Log::error('SSO Token Error', [
+                    'status' => $tokenResponse->status(),
+                    'body'   => $tokenResponse->body(),
+                ]);
+                return response('Gagal mendapatkan akses token dari SSO.', 500);
+            }
+
+            $tokenData   = $tokenResponse->json();
+            $accessToken = $tokenData['access_token'] ?? null;
+            $idToken     = $tokenData['id_token'] ?? null;
+
+            if (!$accessToken) {
+                return response('Access token tidak ditemukan pada respon SSO.', 500);
+            }
+
+            // 4. Ambil data profil pengguna dari UserInfo endpoint
+            $userInfoResponse = Http::withToken($accessToken)
+                ->acceptJson()
+                ->timeout(15)
+                ->get($userInfoEndpoint);
+
+            if ($userInfoResponse->failed()) {
+                Log::error('SSO UserInfo Error', [
+                    'status' => $userInfoResponse->status(),
+                    'body'   => $userInfoResponse->body(),
+                ]);
+                return response('Gagal mengambil data profil pengguna dari SSO.', 500);
+            }
+
+            $ssoUser = $userInfoResponse->json();
+            $email   = $ssoUser['email'] ?? null;
+
+            if (!$email) {
+                return response('Email pengguna tidak tersedia dari SSO.', 422);
+            }
+
+            // 5. Cocokkan dengan user lokal di database
+            $localUser = User::where('email', $email)->first();
+
+            if (!$localUser) {
+                return response('Anda tidak memiliki akses.', 403);
+            }
+
+            // 6. Login ke Laravel Auth & simpan data sesi yang diperlukan
+            Auth::login($localUser);
+            $request->session()->regenerate();
+
+            $logoutUrl = $logoutEndpoint . '?' . http_build_query(array_filter([
+                'post_logout_redirect_uri' => route('login'),
+                'id_token_hint'            => $idToken,
+                'client_id'                => $clientId,
+            ]));
+
+            $request->session()->put([
+                'user_id'      => $localUser->id,
+                'name'         => $localUser->name,
+                'role'         => $localUser->roles,
+                'email'        => $localUser->email,
+                'avatar'       => $ssoUser['picture'] ?? asset('uploads/pegawai/' . $localUser->image),
+                'username'     => $ssoUser['preferred_username'] ?? null,
+                'nama_pegawai' => $ssoUser['name'] ?? $localUser->name,
+                'nip_lama'     => $ssoUser['employeeID'][0] ?? $ssoUser['employeeID'] ?? null,
+                'nip_pegawai'  => $ssoUser['employeeNumber'][0] ?? $ssoUser['employeeNumber'] ?? null,
+                'kode_org'     => $ssoUser['org'][0] ?? $ssoUser['org'] ?? null,
+                'url_logout'   => $logoutUrl,
+            ]);
+
+            return redirect()->intended(route('home'));
+        } catch (\Throwable $e) {
+            Log::error('SSO Exception: ' . $e->getMessage(), [
+                'exception' => $e,
+            ]);
+
+            return response('Terjadi kesalahan saat proses login SSO.', 500);
+        }
+    }
 
     public function logout()
     {

@@ -34,5 +34,11 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
-
+    'sso_bps' => [
+        'base_url'     => env('SSO_BPS_BASE_URL', 'https://accounts.bps.go.id'),
+        'realm'        => env('SSO_BPS_REALM', 'pegawai'),
+        'client_id'    => env('SSO_BPS_CLIENT_ID'),
+        'client_secret' => env('SSO_BPS_CLIENT_SECRET'),
+        'redirect_uri' => env('SSO_BPS_REDIRECT_URI', 'http://localhost:8000/sso'),
+    ],
 ];
