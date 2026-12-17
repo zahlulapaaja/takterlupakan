@@ -26,5 +26,15 @@ class Pegawai extends Model
         'no_rek',
         'an_rek',
         'catatan',
+        'is_active',
     ];
+
+    protected $casts = [
+        'is_active' => 'boolean',
+    ];
+
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
 }

@@ -44,7 +44,7 @@
 			scroll-behavior: smooth;
 		}
 
-		/* Hero & Dark Section Gradient (Jangan ditimpa inline background-image) */
+		/* Hero & Dark Section Gradient */
 		.sira-landing-hero {
 			background-color: #0b1f3a !important;
 			background-image: var(--sira-hero-bg) !important;
@@ -144,6 +144,41 @@
 			border: 1px solid var(--sira-card-border);
 			border-radius: 24px;
 			box-shadow: var(--sira-card-shadow);
+		}
+
+		/* Tab Pill Galeri agar kontras di Light & Dark Mode */
+		.sira-gallery-pills {
+			background-color: #f1f5f9;
+			border: 1px solid #e2e8f0;
+		}
+
+		[data-bs-theme="dark"] .sira-gallery-pills {
+			background-color: #0f172a;
+			border: 1px solid #334155;
+		}
+
+		.sira-gallery-pills .nav-link {
+			color: #475569 !important;
+			background-color: transparent !important;
+			transition: all 0.2s ease;
+		}
+
+		[data-bs-theme="dark"] .sira-gallery-pills .nav-link {
+			color: #cbd5e1 !important;
+		}
+
+		.sira-gallery-pills .nav-link:hover {
+			color: #005596 !important;
+		}
+
+		[data-bs-theme="dark"] .sira-gallery-pills .nav-link:hover {
+			color: #38bdf8 !important;
+		}
+
+		.sira-gallery-pills .nav-link.active {
+			background-color: #0066b2 !important;
+			color: #ffffff !important;
+			box-shadow: 0 4px 12px rgba(0, 102, 178, 0.3);
 		}
 
 		.btn-glow-primary {
@@ -338,7 +373,7 @@
 				</div>
 
 				<!-- Feature Cards Row -->
-				<div class="row g-7 mb-16">
+				<div class="row g-7 mb-10">
 					<div class="col-md-4">
 						<div class="feature-card-modern text-center">
 							<img src="{{ asset('assets/media/illustrations/dozzy-1/2.png') }}" class="mh-125px mb-7" alt="Fitur POK" />
@@ -377,30 +412,6 @@
 							</p>
 						</div>
 					</div>
-				</div>
-
-				<!-- Product Preview Slider -->
-				<div class="tns tns-default position-relative">
-					<div data-tns="true" data-tns-loop="true" data-tns-swipe-angle="false" data-tns-speed="1500" data-tns-autoplay="true" data-tns-autoplay-timeout="8000" data-tns-controls="true" data-tns-nav="false" data-tns-items="1" data-tns-center="false" data-tns-dots="false" data-tns-prev-button="#preview_slider_prev" data-tns-next-button="#preview_slider_next">
-						<div class="text-center px-5 pt-4 pb-8 px-lg-10">
-							<img src="{{ asset('assets/media/preview/demos/demo1/light-ltr.png') }}" class="card-rounded shadow-lg border border-gray-200 mh-lg-600px mw-100" alt="Preview 1" />
-						</div>
-						<div class="text-center px-5 pt-4 pb-8 px-lg-10">
-							<img src="{{ asset('assets/media/preview/demos/demo2/light-ltr.png') }}" class="card-rounded shadow-lg border border-gray-200 mh-lg-600px mw-100" alt="Preview 2" />
-						</div>
-						<div class="text-center px-5 pt-4 pb-8 px-lg-10">
-							<img src="{{ asset('assets/media/preview/demos/demo4/light-ltr.png') }}" class="card-rounded shadow-lg border border-gray-200 mh-lg-600px mw-100" alt="Preview 3" />
-						</div>
-						<div class="text-center px-5 pt-4 pb-8 px-lg-10">
-							<img src="{{ asset('assets/media/preview/demos/demo5/light-ltr.png') }}" class="card-rounded shadow-lg border border-gray-200 mh-lg-600px mw-100" alt="Preview 4" />
-						</div>
-					</div>
-					<button class="btn btn-icon btn-light shadow-sm rounded-circle" id="preview_slider_prev">
-						<i class="ki-duotone ki-left fs-2x"></i>
-					</button>
-					<button class="btn btn-icon btn-light shadow-sm rounded-circle" id="preview_slider_next">
-						<i class="ki-duotone ki-right fs-2x"></i>
-					</button>
 				</div>
 			</div>
 		</div>
@@ -541,7 +552,7 @@
 
 						<!-- Tabs Navigation -->
 						<div class="d-flex flex-center mb-10">
-							<ul class="nav nav-pills nav-pills-custom bg-light p-2 rounded-pill fs-6 fw-bold">
+							<ul class="nav nav-pills sira-gallery-pills p-2 rounded-pill fs-6 fw-bold gap-1">
 								<li class="nav-item">
 									<a class="nav-link rounded-pill px-5 py-2 active" href="#" data-bs-toggle="tab" data-bs-target="#galeri_kantor">Kantor</a>
 								</li>

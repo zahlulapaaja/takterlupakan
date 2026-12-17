@@ -148,4 +148,17 @@ class PegawaiController extends Controller
     {
         return (new PegawaiExport())->download('pegawai-1107.xlsx');
     }
+
+    public function toggleStatus($id)
+    {
+        $pegawai = Pegawai::findOrFail($id);
+        $pegawai->is_active = !$pegawai->is_active;
+        $pegawai->save();
+
+        return response()->json([
+            'success'   => true,
+            'is_active' => $pegawai->is_active,
+            'message'   => 'Status pegawai berhasil diubah menjadi ' . ($pegawai->is_active ? 'Aktif' : 'Nonaktif')
+        ]);
+    }
 }

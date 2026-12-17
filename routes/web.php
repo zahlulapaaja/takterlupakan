@@ -98,6 +98,7 @@ Route::middleware('auth')->group(function () {
         Route::resource('/master/pegawai', PegawaiController::class);
         Route::resource('/master/mitra', MitraController::class)->except('create');
         Route::get('/master/tim/list/{tahun}', [TimController::class, 'list'])->name('tim.list');
+        Route::patch('pegawai/{id}/toggle-status', [PegawaiController::class, 'toggleStatus'])->name('pegawai.toggle-status');
         Route::get('/master/export/pegawai', [PegawaiController::class, 'export'])->name('pegawai.export');
         Route::get('/master/impor/mitra', [MitraController::class, 'impor'])->name('mitra.impor');
         Route::post('/master/impor/mitra', [MitraController::class, 'proses_impor'])->name('mitra.prosesimpor');

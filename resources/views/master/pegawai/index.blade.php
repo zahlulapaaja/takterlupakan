@@ -69,6 +69,7 @@
                     <tr class="text-start text-muted fw-bold fs-7 text-uppercase gs-0">
                         <th class="min-w-125px">Nama</th>
                         <th class="text-center min-w-125px">NIP</th>
+                        <th class="text-center min-w-100px">Status</th>
                         <th class="text-end min-w-100px">Actions</th>
                     </tr>
                 </thead>
@@ -91,10 +92,21 @@
                                     <a href="{{ route('master.pegawai.show', $p->id) }}" class="text-gray-800 text-hover-primary mb-1">{{ $p->nama }}</a>
                                     <span>{{ $p->email }}</span>
                                 </div>
-                                <!--begin::User details-->
+                                <!--end::User details-->
                             </div>
                         </td>
                         <td class="text-center">{{ $p->nip_baru }}</td>
+                        <td class="text-center">
+                            <div class="form-check form-switch form-check-custom form-check-success form-check-solid d-inline-flex align-items-center justify-content-center">
+                                <input class="form-check-input h-25px w-45px toggle-status"
+                                    type="checkbox"
+                                    data-id="{{ $p->id }}"
+                                    {{ $p->is_active ? 'checked' : '' }} />
+                                <span class="ms-2 badge {{ $p->is_active ? 'badge-light-success' : 'badge-light-danger' }} status-badge-{{ $p->id }}">
+                                    {{ $p->is_active ? 'Aktif' : 'Nonaktif' }}
+                                </span>
+                            </div>
+                        </td>
                         <td class="grid justify-items-end">
                             <div class="d-flex align-items-center">
                                 <a href="{{ route('master.pegawai.edit', $p->id) }}" class="btn btn-primary btn-active-primary btn-flex btn-center btn-sm mx-1 my-2">Edit</a>
@@ -106,7 +118,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="3">No Data Found!</td>
+                        <td colspan="4" class="text-center">No Data Found!</td>
                     </tr>
                     @endforelse
                 </tbody>
@@ -120,26 +132,62 @@
     @push('scripts')
     <script type="text/javascript">
         $(document).ready(function() {
-            $('#kt_table_pegawais').DataTable({
+            let table = $('#kt_table_pegawais').DataTable({
                 order: [],
                 columnDefs: [{
                     orderable: false,
-                    targets: 2
+                    targets: [2, 3] // Nonaktifkan sorting pada kolom Status & Actions
                 }],
                 "bDestroy": true,
             });
 
-            let table = new DataTable('#kt_table_pegawais');
             $('#searchPegawai').on('keyup', function() {
                 table.search(this.value).draw();
             });
 
+            // Toggle Status Aktif / Nonaktif
+            $(document.body).on('change', '.toggle-status', function() {
+                var checkbox = $(this);
+                var id = checkbox.data('id');
+                var badge = $('.status-badge-' + id);
+                var url = "{{ route('master.pegawai.toggle-status', ':id') }}".replace(':id', id);
+
+                checkbox.prop('disabled', true);
+
+                $.ajax({
+                    type: "PATCH",
+                    url: url,
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            if (response.is_active) {
+                                badge.removeClass('badge-light-danger').addClass('badge-light-success').text('Aktif');
+                            } else {
+                                badge.removeClass('badge-light-success').addClass('badge-light-danger').text('Nonaktif');
+                            }
+
+                            toastr.success(response.message);
+                        }
+                    },
+                    error: function() {
+                        // Kembalikan posisi switch jika gagal
+                        checkbox.prop('checked', !checkbox.prop('checked'));
+                        toastr.error('Gagal mengubah status pegawai.');
+                    },
+                    complete: function() {
+                        checkbox.prop('disabled', false);
+                    }
+                });
+            });
+
+            // Delete Pegawai
             $(document.body).on('click', '.modal-delete', function(e) {
                 e.preventDefault();
                 var id = $(this).data('id');
                 var name = $(this).data('name');
 
-                // Show confirmation popup. For more info check the plugin's official documentation: https://sweetalert2.github.io/
                 Swal.fire({
                     text: "Anda yakin ingin menghapus data " + name + " ?",
                     icon: "warning",
@@ -177,8 +225,6 @@
                                 }
                             }
                         });
-                    } else if (result.dismiss === 'cancel') {
-                        modal.hide(); // Hide modal				
                     }
                 });
             });
